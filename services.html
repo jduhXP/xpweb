@@ -164,6 +164,12 @@
     }
     .promise-item__body { font-size: .875rem; color: rgba(255,255,255,.6); line-height: 1.6; }
 
+    /* ── CTA band (not defined in style.css) ── */
+    .cta-band { background: var(--navy); padding: 64px 5%; text-align: center; }
+    .cta-band__title { font-family: var(--font-head); font-weight: 800; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--white); margin-bottom: .75rem; }
+    .cta-band__sub { color: rgba(255,255,255,.65); font-size: 1rem; margin-bottom: 2rem; }
+    .cta-band__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
     @media (max-width: 540px) {
       .page-hero {
         padding: 40px 6% 36px;
@@ -191,6 +197,7 @@
       <li><a href="index.html">Home</a></li>
       <li><a href="about.html" class="hide-sm">About</a></li>
       <li><a href="services.html" class="active">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
       <li><a href="tel:+13178314800" class="nav__cta">Call Us</a></li>
     </ul>
     <button class="nav__toggle" onclick="this.closest('nav').querySelector('.nav__links').classList.toggle('open')" aria-label="Menu">
@@ -447,6 +454,7 @@
           <li><a href="index.html">Home</a></li>
           <li><a href="about.html">About Us</a></li>
           <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
         </ul>
       </div>
       <div>
