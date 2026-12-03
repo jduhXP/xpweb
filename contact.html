@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Xtreme Precision | Auto Body &amp; Mechanical Repair in Mooresville, IN</title>
+  <meta name="description" content="Contact Xtreme Precision Collision & Mechanical at 6051 E State Rd 144, Mooresville, IN. Call (317) 831-4800, get directions, or request an estimate for any make and model." />
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    /* ── Page hero ── */
+    .page-hero {
+      background: var(--navy);
+      padding: 72px 5% 64px;
+    }
+    .page-hero__label {
+      font-family: var(--font-head);
+      font-size: .8rem;
+      font-weight: 700;
+      letter-spacing: .28em;
+      text-transform: uppercase;
+      color: var(--red-bt);
+      margin-bottom: .6rem;
+    }
+    .page-hero__title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      color: var(--white);
+      line-height: 1.05;
+      margin-bottom: 1rem;
+    }
+    .page-hero__sub {
+      font-size: 1.05rem;
+      color: rgba(255,255,255,.65);
+      max-width: 560px;
+      line-height: 1.7;
+    }
+
+    /* ── Shared wrappers ── */
+    .contact-wrap { max-width: 1000px; margin: 0 auto; }
+    .contact-heading {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: 1.5rem;
+      color: var(--navy);
+      border-left: 4px solid var(--amber);
+      padding-left: .75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    /* ── Info cards ── */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 3.5rem;
+    }
+    .info-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .info-card__icon {
+      width: 52px; height: 52px;
+      margin: 0 auto .9rem;
+      background: var(--silver);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.6rem;
+    }
+    .info-card__title {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--navy);
+      margin-bottom: .35rem;
+    }
+    .info-card__body { font-size: .9rem; color: var(--muted); line-height: 1.65; }
+    .info-card__body a { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .info-card__body a:hover { text-decoration: underline; }
+
+    /* ── Map ── */
+    .map-block { text-align: center; margin-bottom: 3.5rem; }
+    .map-block .contact-heading { text-align: left; }
+    .map-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 320px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      background: var(--silver);
+    }
+    .map-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+    .map-block__address {
+      margin: 1.25rem 0 1rem;
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .map-block__address strong { color: var(--navy); }
+
+    /* ── Form ── */
+    .form-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem;
+    }
+    .form-card__intro { font-size: .95rem; color: var(--muted); line-height: 1.65; margin-bottom: 1.5rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem 1.25rem;
+    }
+    .form-field { display: flex; flex-direction: column; }
+    .form-field--full { grid-column: 1 / -1; }
+    .form-field label {
+      font-family: var(--font-head);
+      font-weight: 700;
+      font-size: .78rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      margin-bottom: .35rem;
+    }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      font-family: var(--font-body);
+      font-size: .95rem;
+      color: var(--navy);
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: var(--radius);
+      padding: .7rem .85rem;
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .form-field textarea { min-height: 130px; resize: vertical; }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      outline: none;
+      border-color: var(--amber);
+      box-shadow: 0 0 0 3px rgba(0,0,0,.06);
+    }
+    .form-note { font-size: .8rem; color: var(--muted); margin-top: .35rem; }
+    .form-actions { margin-top: 1.5rem; display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; }
+    .hp-field { position: absolute; left: -9999px; height: 0; overflow: hidden; }
+
+    .form-note a { color: var(--blue); font-weight: 600; }
+    .form-note a:hover { text-decoration: underline; }
+
+    /* ── CTA band (also defined on the home page; not in style.css) ── */
+    .cta-band {
+      background: var(--navy);
+      padding: 64px 5%;
+      text-align: center;
+    }
+    .cta-band__title {
+      font-family: var(--font-head);
+      font-weight: 800;
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--white);
+      margin-bottom: .75rem;
+    }
+    .cta-band__sub {
+      color: rgba(255,255,255,.65);
+      font-size: 1rem;
+      margin-bottom: 2rem;
+    }
+    .cta-band__actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+    @media (max-width: 640px) {
+      .form-grid { grid-template-columns: 1fr; }
+      .form-card { padding: 1.25rem; }
+    }
+    @media (max-width: 540px) {
+      .page-hero { padding: 40px 6% 36px; }
+      .map-frame { aspect-ratio: 4 / 3; }
+    }
+  </style>
+  <link rel="icon" type="image/x-icon" href="img/favicon.ico" />
+  <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="img/favicon-16x16.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="img/apple-touch-icon.png" />
+  <link rel="android-192" sizes="192x192" href="img/android-chrome-192x192.png" />
+  <link rel="android-512" sizes="512x512" href="img/android-chrome-512x512.png" />
+  <link rel="manifest" href="img/site.webmanifest" />
+
+  <!-- Local business structured data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoBodyShop",
+    "name": "Xtreme Precision Collision & Mechanical",
+    "url": "https://www.xtreme-precision.com/",
+    "telephone": "+1-317-831-4800",
+    "email": "contact@xtreme-precision.com",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6051 E State Rd 144",
+      "addressLocality": "Mooresville",
+      "addressRegion": "IN",
+      "postalCode": "46158",
+      "addressCountry": "US"
+    },
+    "geo": {
+      "@type": "GeoCoordinates",
+      "latitude": 39.58089,
+      "longitude": -86.31604
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "08:00", "closes": "17:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "12:00", "closes": "15:00" }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav class="nav">
+    <a href="index.html" class="nav__logo">
+      <span class="nav__logo-top">Xtreme Precision</span>
+      <span class="nav__logo-sub">Collision & Mechanical</span>
+    </a>
+    <ul class="nav__links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="about.html" class="hide-sm">About</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+      <li><a href="tel:+13178314800" class="nav__cta">Call Us</a></li>
+    </ul>
+    <button class="nav__toggle" onclick="this.closest('nav').querySelector('.nav__links').classList.toggle('open')" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+  <div class="stripe"></div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <p class="page-hero__label">Contact Us</p>
+    <h1 class="page-hero__title">Let's Get You<br>Back on the Road.</h1>
+    <p class="page-hero__sub">Call, stop by, or send us a message. We work on all makes and models and will get back to you with a clear, written estimate.</p>
+  </section>
+
+  <section class="section">
+    <div class="contact-wrap">
+
+      <!-- Contact details -->
+      <div class="contact-heading">Get in Touch</div>
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-card__icon">📞</div>
+          <div class="info-card__title">Call Us</div>
+          <p class="info-card__body"><a href="tel:+13178314800">(317) 831-4800</a></p>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon">📍</div>
+          <div class="info-card__title">Visit the Shop</div>
+          <p class="info-card__body">6051 E. State Rd 144<br>Mooresville, IN 46158</p>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon">✉️</div>
+          <div class="info-card__title">Email</div>
+          <p class="info-card__body"><a href="mailto:contact@xtreme-precision.com">contact@xtreme-precision.com</a></p>
+        </div>
+        <div class="info-card">
+          <div class="info-card__icon">🕗</div>
+          <div class="info-card__title">Hours</div>
+          <p class="info-card__body">Mon–Fri: 8:00 AM – 5:00 PM<br>Sat: 12:00 PM – 3:00 PM<br>Sun: Closed</p>
+        </div>
+      </div>
+
+      <!-- Map (centered) -->
+      <div class="map-block">
+        <div class="contact-heading">Find Us</div>
+        <div class="map-frame">
+          <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1124.9186341987088!2d-86.31604167677315!3d39.58089054207263!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x886c9f69b5629723%3A0xcb7855fabb8794dc!2sXtreme%20Precision%20Collision%20%26%20Mechanical!5e1!3m2!1sen!2sus!4v1796313497164!5m2!1sen!2sus"
+            title="Map showing Xtreme Precision Collision &amp; Mechanical at 6051 E State Rd 144, Mooresville, IN"
+            style="border:0;"
+            allowfullscreen=""
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+        <p class="map-block__address"><strong>Xtreme Precision Collision &amp; Mechanical</strong><br>6051 E. State Rd 144, Mooresville, IN 46158</p>
+        <a class="btn btn--amber" href="https://www.google.com/maps/dir/?api=1&destination=Xtreme+Precision+Collision+%26+Mechanical+6051+E+State+Rd+144+Mooresville+IN+46158" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+
+      <!-- Estimate / message form -->
+      <div class="contact-heading">Request an Estimate</div>
+      <div class="form-card">
+        <p class="form-card__intro">Tell us about your vehicle and what it needs. For collision damage, include as much detail as you can and we'll follow up to schedule a look.</p>
+
+        <!-- Replace YOUR_FORM_ID with your form service endpoint (e.g. Formspree) -->
+        <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <input type="hidden" name="_subject" value="New website inquiry - Xtreme Precision" />
+          <div class="hp-field" aria-hidden="true">
+            <label for="website">Leave this field empty</label>
+            <input type="text" id="website" name="_gotcha" tabindex="-1" autocomplete="off" />
+          </div>
+
+          <div class="form-grid">
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required />
+            </div>
+            <div class="form-field">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" name="phone" autocomplete="tel" required />
+            </div>
+            <div class="form-field form-field--full">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required />
+            </div>
+            <div class="form-field">
+              <label for="vehicle">Year, Make &amp; Model</label>
+              <input type="text" id="vehicle" name="vehicle" placeholder="e.g. 2019 BMW 330i" required />
+            </div>
+            <div class="form-field">
+              <label for="service">Service Needed</label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select one</option>
+                <option>Collision / Body Repair</option>
+                <option>Paint &amp; Refinish</option>
+                <option>Routine Maintenance</option>
+                <option>Brakes &amp; Steering</option>
+                <option>Engine / Check-Engine Light Diagnostics</option>
+                <option>Tires &amp; Suspension</option>
+                <option>Heating &amp; A/C</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-field form-field--full">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" placeholder="Describe the issue or damage. If this is an insurance claim, let us know."></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn--amber">Send Message</button>
+            <span class="form-note">Prefer to talk? Call <a href="tel:+13178314800">(317) 831-4800</a>.</span>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="stripe"></div>
+
+  <!-- CTA Band -->
+  <div class="cta-band">
+    <h2 class="cta-band__title">Ready to Schedule Your Service?</h2>
+    <p class="cta-band__sub">Call us or stop by. We'll get you back on the road.</p>
+    <div class="cta-band__actions">
+      <a href="tel:+13178314800" class="btn btn--amber">📞 (317) 831-4800</a>
+      <a href="services.html" class="btn btn--outline">Browse Services</a>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand-name">Xtreme Precision</div>
+        <div class="footer__brand-tag">Collision & Mechanical</div>
+        <p class="footer__desc">Serving Mooresville and surrounding communities with honest, expert auto repair since 2008. Your vehicle. Our precision.</p>
+      </div>
+      <div>
+        <div class="footer__col-title">Pages</div>
+        <ul class="footer__col">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer__col-title">Contact</div>
+        <ul class="footer__col">
+          <li>📍 6051 E. State Rd 144, Mooresville, IN</li>
+          <li>📞 (317) 831-4800</li>
+          <li>✉️ contact@xtreme-precision.com</li>
+          <li>Mon–Fri: 8:00 AM – 5:00 PM</li>
+          <li>Sat: 12:00 PM – 3:00 PM</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>©2026 Xtreme Precision Collision & Mechanical. All rights reserved.</span>
+      <span>Mooresville, IN</span>
+    </div>
+  </footer>
+
+</body>
+</html>
